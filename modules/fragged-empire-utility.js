@@ -493,6 +493,7 @@ export class FraggedEmpireUtility  {
       rollData.rollTotal = rollData.rollTotal - Number(rollData.rangepenalty || 0);
 
       if (rollData.target) {
+        await rollData.target.getTotalArmour();
         rollData.targetDefence = FraggedEmpireUtility.computeTargetDefence(rollData);
         if (rollData.target.type == "npc"){
           rollData.targetArmor = rollData.target._computed?.armour ?? rollData.target.system.fight.armour.value

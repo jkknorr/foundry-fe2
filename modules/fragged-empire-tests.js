@@ -8,6 +8,8 @@ export function registerFE2Tests(quench) {
 		registerBasicPassingTestBatch,
         registerNexusImporterTestBatch,
 		registerTestPCTestBatch,
+		registerTestSkilledTestBatch,
+		registerCombatTestBatch
 	]) {
 		batchFunction(quench);
 	}
@@ -112,6 +114,46 @@ function registerTestPCTestBatch(quench) {
 		},
 		{
 			displayName: "FE2: TestPC stats",
+		}
+	);
+}
+
+function registerTestSkilledTestBatch(quench) {
+	quench.registerBatch(
+		"quench.fe2.test-skilled",
+		(context) => {
+			const { describe, it, assert, expect, should } = context;
+			describe("TestSkilled Suite", function () {
+				let skilledToken = canvas.scene.tokens.find(token => token.name === 'TestSkilled');
+				let skilledActor = game.actors.find(actor => actor.id === skilledToken.actorId);
+				skilledActor.getTotalArmour();
+				it("Armor from Skilled trait", function () {
+					expect(skilledActor.system.armourbonus.total).to.equal(3);
+				});
+			});
 		},
+		{
+			displayName: "FE2: TestSkilled stats",
+		}
+	);
+}
+
+function registerCombatTestBatch(quench) {
+	quench.registerBatch(
+		"quench.fe2.test-combat",
+		(context) => {
+			const { describe, it, assert, expect, should } = context;
+			describe("TestCombat Suite", function () {
+				let skilledToken = canvas.scene.tokens.find(token => token.name === 'TestSkilled');
+				let skilledActor = game.actors.find(actor => actor.id === skilledToken.actorId);
+				// skilledActor.getTotalArmour();
+				it("Armor from Skilled trait", function () {
+					expect(skilledActor.system.armourbonus.total).to.equal(3);
+				});
+			});
+		},
+		{
+			displayName: "FE2: TestCombat",
+		}
 	);
 }

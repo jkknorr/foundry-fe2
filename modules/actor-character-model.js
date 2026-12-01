@@ -266,8 +266,8 @@ export class CharacterDataModel extends foundry.abstract.TypeDataModel {
     // Armour at zero endurance (base from active outfits + AE modifiers)
     let armourZeroEndBase = 0;
     for (let item of activeOutfits) {
-      if (!isNaN(item.system.statstotal?.zeroend?.value)) {
-        armourZeroEndBase += Number(item.system.statstotal.zeroend.value);
+      if (!isNaN(item.system.stats?.zeroend?.value)) {
+        armourZeroEndBase += Number(item.system.stats.zeroend.value);
       }
     }
     actor._computed.armourZeroEnd = mods ? Math.round(applyModifiers(armourZeroEndBase, mods.armourZeroEnd)) : armourZeroEndBase;
@@ -515,6 +515,10 @@ export class CharacterDataModel extends foundry.abstract.TypeDataModel {
     const actor = this.parent;
     let total = this.getBaseArmour();
     actor._baseValues.armourTotal = total;
+    if (actor.system.endurance.value == 0) {
+      console.log('Zero endurance, applying zero endurance armour bonus:', actor._computed.armourZeroEnd);
+      actor._computed.armourZeroEnd = total;
+    }
     const mods = actor._effectModifiers;
     if (mods) total = Math.round(applyModifiers(total, mods.armour));
     this.armourbonus.total = total;
